@@ -1,6 +1,8 @@
 export function useCounter(initialValue = 0) {
   const count = ref(initialValue)
 
+  let multiplier = 1
+
   function increment() {
     count.value++
   }
@@ -15,5 +17,11 @@ export function useCounter(initialValue = 0) {
 
   const doubled = computed(() => count.value * 2)
 
-  return { count, doubled, increment, decrement, reset }
+  const weighted = computed(() => count.value * multiplier)
+
+  function setMultiplier(m: number) {
+    multiplier = m
+  }
+
+  return { count, doubled, weighted, increment, decrement, reset, setMultiplier }
 }
