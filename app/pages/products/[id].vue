@@ -47,6 +47,8 @@
 import type { Product } from '~/types/product'
 import { useCartStore } from '~/stores/cart'
 
+definePageMeta({ keepalive: true })
+
 const route = useRoute()
 const id = computed(() => Number(route.params.id))
 
@@ -60,12 +62,16 @@ const product = ref<Product | null>(null)
 const loading = ref(true)
 const error = ref<string | null>(null)
 
-try {
-  product.value = await $fetch(`/api/products/${id.value}`)
-} catch (e) {
-  error.value = e instanceof Error ? e.message : 'Product not found'
-} finally {
-  loading.value = false
-}
+watch(id, async (newId) => {
+  loading.value = true
+  error.value = null
+  try {
+    product.value = await $fetch(`/api/products/${newId}`)
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : 'Product not found'
+  } finally {
+    loading.value = false
+  }
+}, { immediate: true })
 
 </script>

@@ -32,6 +32,10 @@
           </button>
         </div>
         <p class="mt-3 text-sm text-gray-400">Doubled: <strong>{{ localCounter.doubled.value }}</strong></p>
+        <p class="mt-1 text-sm text-gray-400">Weighted: <strong>{{ localCounter.weighted.value }}</strong>
+          <button class="text-indigo-600 hover:underline ml-2 text-xs" @click="localCounter.setMultiplier(3)">x3</button>
+          <button class="text-indigo-600 hover:underline ml-1 text-xs" @click="localCounter.setMultiplier(5)">x5</button>
+        </p>
       </div>
     </div>
 
@@ -47,6 +51,9 @@
         </button>
       </div>
       <p class="mt-3 text-sm text-gray-400">Doubled: <strong>{{ secondCounter.doubled.value }}</strong></p>
+      <p class="mt-1 text-sm text-gray-400">Weighted: <strong>{{ secondCounter.weighted.value }}</strong>
+        <button class="text-indigo-600 hover:underline ml-2 text-xs" @click="secondCounter.setMultiplier(10)">x10</button>
+      </p>
     </div>
   </div>
 </template>
